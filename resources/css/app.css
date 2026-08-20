@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --color-cream: #FFFDF1;
+    --color-cream-dark: #F5ECD7;
+    --color-cream-sidebar: #EEE0CC;
+
+    --color-brown: #562F00;
+    --color-brown-light: #8B5E34;
+    --color-brown-dark: #3D2100;
+
+    --color-accent: #FF9644;
+    --color-accent-hover: #E8833A;
+    --color-accent-light: #FFCE99;
+
+    --color-olive: #607456;
+    --color-olive-dark: #4A5A42;
+    --color-olive-darker: #3A4832;
+
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Playfair Display', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-cream);
+        color: var(--color-brown);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-serif);
+    }
+
+    ::selection {
+        background-color: var(--color-accent-light);
+        color: var(--color-brown);
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--color-cream-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-accent-light);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-accent);
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-white font-semibold rounded-lg
+               transition-all duration-300 ease-in-out
+               hover:bg-accent-hover hover:shadow-lg hover:-translate-y-0.5
+               active:translate-y-0 active:shadow-md
+               focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-cream;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center px-6 py-3 border-2 border-accent text-accent font-semibold rounded-lg
+               transition-all duration-300 ease-in-out
+               hover:bg-accent hover:text-white hover:shadow-lg hover:-translate-y-0.5
+               active:translate-y-0 active:shadow-md
+               focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-cream;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center px-4 py-2 text-brown font-medium rounded-lg
+               transition-all duration-200
+               hover:bg-accent-light/30
+               focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+    }
+
+    .card {
+        @apply bg-white rounded-2xl shadow-md border border-accent-light/40
+               transition-all duration-300
+               hover:shadow-xl hover:-translate-y-1;
+    }
+
+    .section-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .section-heading {
+        @apply text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-brown;
+    }
+
+    .section-subheading {
+        @apply text-lg md:text-xl text-brown-light max-w-3xl mx-auto;
+    }
+
+    .input-field {
+        @apply w-full px-4 py-3 rounded-lg border border-accent-light/60 bg-white text-brown
+               placeholder:text-brown-light/50
+               transition-all duration-200
+               focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent
+               hover:border-accent;
+    }
+}
+
+@layer utilities {
+    .text-gradient {
+        @apply bg-gradient-to-r from-accent to-accent-hover bg-clip-text text-transparent;
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-float-delay {
+        animation: float 6s ease-in-out 2s infinite;
+    }
+
+    .animate-pulse-slow {
+        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
