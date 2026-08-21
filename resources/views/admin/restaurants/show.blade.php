@@ -11,7 +11,7 @@
 <div class="space-y-6">
 
     {{-- Back Link --}}
-    <a href="{{ url('/admin/restaurants') }}" class="inline-flex items-center gap-2 text-sm text-[#607456] hover:underline font-medium">
+    <a href="{{ url('/dashboard/admin/restaurants') }}" class="inline-flex items-center gap-2 text-sm text-[#607456] hover:underline font-medium">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         Back to Restaurants
     </a>
@@ -245,7 +245,7 @@
             <div class="bg-white rounded-xl border border-[#EEE0CC] p-6">
                 <h3 class="text-lg font-bold text-[#3D2100] mb-4">Actions</h3>
                 <div class="space-y-3">
-                    <form method="POST" action="{{ url('/admin/restaurants/' . ($restaurant->id ?? 0) . '/toggle-active') }}">
+                    <form method="POST" action="{{ url('/dashboard/admin/restaurants/' . ($restaurant->id ?? 0) . '/toggle-active') }}">
                         @csrf
                         @method('PATCH')
                         <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:bg-[#607456]/5 hover:border-[#607456]/30 transition-all text-[#333]/70">
@@ -253,7 +253,7 @@
                             {{ ($restaurant->status ?? '') === 'active' ? 'Deactivate Restaurant' : 'Activate Restaurant' }}
                         </button>
                     </form>
-                    <form method="POST" action="{{ url('/admin/restaurants/' . ($restaurant->id ?? 0) . '/toggle-featured') }}">
+                    <form method="POST" action="{{ url('/dashboard/admin/restaurants/' . ($restaurant->id ?? 0) . '/toggle-featured') }}">
                         @csrf
                         @method('PATCH')
                         <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:bg-yellow-50 hover:border-yellow-300 transition-all text-[#333]/70">
@@ -261,7 +261,7 @@
                             {{ ($restaurant->is_featured ?? false) ? 'Remove from Featured' : 'Mark as Featured' }}
                         </button>
                     </form>
-                    <form method="POST" action="{{ url('/admin/restaurants/' . ($restaurant->id ?? 0) . '/suspend') }}" onsubmit="return confirm('Are you sure you want to suspend this restaurant?')">
+                    <form method="POST" action="{{ url('/dashboard/admin/restaurants/' . ($restaurant->id ?? 0) . '/suspend') }}" onsubmit="return confirm('Are you sure you want to suspend this restaurant?')">
                         @csrf
                         @method('PATCH')
                         <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-red-200 hover:bg-red-50 hover:border-red-300 transition-all text-red-600">

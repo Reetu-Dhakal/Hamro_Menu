@@ -31,7 +31,7 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <form method="POST" action="{{ url('/admin/features') }}" class="p-6 space-y-4">
+            <form method="POST" action="{{ url('/dashboard/admin/features') }}" class="p-6 space-y-4">
                 @csrf
                 <div>
                     <label for="feature_name" class="block text-sm font-medium text-[#3D2100] mb-1">Feature Name</label>
@@ -100,7 +100,7 @@
                             <button onclick="openEditFeature({{ $feature->id }}, '{{ $feature->name }}', '{{ $feature->slug }}', '{{ addslashes($feature->description ?? '') }}')" class="p-2 rounded-lg hover:bg-[#607456]/10 text-[#333]/40 hover:text-[#607456] transition-colors" title="Edit">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                             </button>
-                            <form method="POST" action="{{ url('/admin/features/' . $feature->id) }}" onsubmit="return confirm('Delete this feature?')">
+                            <form method="POST" action="{{ url('/dashboard/admin/features/' . $feature->id) }}" onsubmit="return confirm('Delete this feature?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="p-2 rounded-lg hover:bg-red-50 text-[#333]/40 hover:text-red-500 transition-colors" title="Delete">

@@ -3,6 +3,10 @@
 @section('title', 'Staff Management')
 @section('page-title', 'Staff Management')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div x-data="{ showAddModal: false, editingStaff: null, deleteConfirm: null, showTempPassword: null }">
 

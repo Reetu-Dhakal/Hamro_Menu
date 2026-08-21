@@ -6,11 +6,11 @@
 @section('sidebar-links')
 <div class="pt-4 mt-4 border-t border-olive-dark/50">
     <p class="px-4 py-2 text-xs font-semibold text-cream-sidebar/40 uppercase tracking-wider">Kitchen</p>
-    <a href="{{ url('/staff/dashboard') }}" class="sidebar-link sidebar-link-default {{ request()->is('staff/dashboard') ? 'sidebar-link-active' : '' }}">
+    <a href="{{ url('/dashboard/staff/dashboard') }}" class="sidebar-link sidebar-link-default {{ request()->is('staff/dashboard') ? 'sidebar-link-active' : '' }}">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         Dashboard
     </a>
-    <a href="{{ url('/staff/orders') }}" class="sidebar-link sidebar-link-default {{ request()->is('staff/orders*') ? 'sidebar-link-active' : '' }}">
+    <a href="{{ url('/dashboard/staff/orders') }}" class="sidebar-link sidebar-link-default {{ request()->is('staff/orders*') ? 'sidebar-link-active' : '' }}">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
         All Orders
     </a>
@@ -79,9 +79,9 @@
                                 </p>
                             </div>
                         @endif
-                        <form method="POST" action="{{ url('/staff/orders/' . $order->id . '/accept') }}">
+                        <form method="POST" action="{{ url('/dashboard/staff/orders/' . $order->id . '/status') }}">
                             @csrf
-                            @method('PATCH')
+                            <input type="hidden" name="status" value="preparing">
                             <button type="submit" class="w-full py-2.5 bg-[#607456] text-white text-sm font-semibold rounded-lg hover:bg-[#607456]/90 transition-colors flex items-center justify-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                 Accept
@@ -128,9 +128,9 @@
                                 </div>
                             @endforeach
                         </div>
-                        <form method="POST" action="{{ url('/staff/orders/' . $order->id . '/ready') }}">
+                        <form method="POST" action="{{ url('/dashboard/staff/orders/' . $order->id . '/status') }}">
                             @csrf
-                            @method('PATCH')
+                            <input type="hidden" name="status" value="ready">
                             <button type="submit" class="w-full py-2.5 bg-orange-500 text-white text-sm font-semibold rounded-lg hover:bg-orange-600 transition-colors flex items-center justify-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                 Mark Ready
@@ -177,9 +177,9 @@
                                 </div>
                             @endforeach
                         </div>
-                        <form method="POST" action="{{ url('/staff/orders/' . $order->id . '/served') }}">
+                        <form method="POST" action="{{ url('/dashboard/staff/orders/' . $order->id . '/status') }}">
                             @csrf
-                            @method('PATCH')
+                            <input type="hidden" name="status" value="served">
                             <button type="submit" class="w-full py-2.5 bg-[#607456] text-white text-sm font-semibold rounded-lg hover:bg-[#607456]/90 transition-colors flex items-center justify-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                 Served

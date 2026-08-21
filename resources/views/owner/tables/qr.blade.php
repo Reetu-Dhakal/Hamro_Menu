@@ -3,6 +3,10 @@
 @section('title', 'QR Code - Table ' . $table->number)
 @section('page-title', 'Table QR Code')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div class="max-w-2xl mx-auto">
 

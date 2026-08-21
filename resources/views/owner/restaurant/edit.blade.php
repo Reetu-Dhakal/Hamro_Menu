@@ -3,6 +3,10 @@
 @section('title', 'Edit Restaurant')
 @section('page-title', 'Restaurant Profile')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div class="max-w-4xl mx-auto" x-data="{ activeTab: 'basic' }">
 

@@ -3,6 +3,10 @@
 @section('title', 'Restaurant Posts')
 @section('page-title', 'Restaurant Posts')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div x-data="{ showAddModal: false, editingPost: null, deleteConfirm: null, typeFilter: '{{ request('type', 'all') }}' }">
 

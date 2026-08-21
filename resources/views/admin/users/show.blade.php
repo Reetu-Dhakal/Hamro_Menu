@@ -11,7 +11,7 @@
 <div class="space-y-6">
 
     {{-- Back Link --}}
-    <a href="{{ url('/admin/users') }}" class="inline-flex items-center gap-2 text-sm text-[#607456] hover:underline font-medium">
+    <a href="{{ url('/dashboard/admin/users') }}" class="inline-flex items-center gap-2 text-sm text-[#607456] hover:underline font-medium">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         Back to Users
     </a>
@@ -78,7 +78,7 @@
                                 <p class="font-medium text-[#3D2100]">{{ $restaurant->name }}</p>
                                 <p class="text-xs text-[#333]/50">{{ $restaurant->cuisine_type ?? '' }}</p>
                             </div>
-                            <a href="{{ url('/admin/restaurants/' . $restaurant->id) }}" class="text-xs font-medium text-[#607456] hover:underline">View</a>
+                            <a href="{{ url('/dashboard/admin/restaurants/' . $restaurant->id) }}" class="text-xs font-medium text-[#607456] hover:underline">View</a>
                         </div>
                     @empty
                         <p class="text-sm text-[#333]/40 text-center py-4">No restaurants associated</p>

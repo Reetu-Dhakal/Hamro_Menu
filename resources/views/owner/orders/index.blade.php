@@ -3,6 +3,10 @@
 @section('title', 'Orders')
 @section('page-title', 'Orders')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div x-data="{ refreshInterval: null }" x-init="refreshInterval = setInterval(() => { /* AJAX refresh */ }, 30000)" x-on:cleanup.window="clearInterval(refreshInterval)">
 
@@ -21,7 +25,7 @@
                 $statuses = [
                     '' => 'All',
                     'pending' => 'Pending',
-                    'confirmed' => 'Accepted',
+                    'accepted' => 'Accepted',
                     'preparing' => 'Preparing',
                     'ready' => 'Ready',
                     'served' => 'Served',
@@ -88,7 +92,7 @@
                                     @php
                                         $statusColors = [
                                             'pending' => 'bg-amber-100 text-amber-800',
-                                            'confirmed' => 'bg-blue-100 text-blue-800',
+                                            'accepted' => 'bg-blue-100 text-blue-800',
                                             'preparing' => 'bg-indigo-100 text-indigo-800',
                                             'ready' => 'bg-green-100 text-green-800',
                                             'served' => 'bg-emerald-100 text-emerald-800',
@@ -109,7 +113,7 @@
                                             class="p-2 text-brown-light/50 hover:text-olive hover:bg-olive/5 rounded-lg transition-colors" title="View Details">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                         </a>
-                                        @if(in_array($order->status, ['pending', 'confirmed', 'preparing', 'ready']))
+                                        @if(in_array($order->status, ['pending', 'accepted', 'preparing', 'ready']))
                                             <div class="relative" x-data="{ open: false }">
                                                 <button @click="open = !open" class="p-2 text-brown-light/50 hover:text-olive hover:bg-olive/5 rounded-lg transition-colors" title="Update Status">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -118,8 +122,8 @@
                                                     class="absolute right-0 mt-1 w-48 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-10" style="display: none;">
                                                     @php
                                                         $nextStatuses = [
-                                                            'pending' => ['confirmed' => 'Accept Order'],
-                                                            'confirmed' => ['preparing' => 'Start Preparing'],
+                                                            'pending' => ['accepted' => 'Accept Order'],
+                                                            'accepted' => ['preparing' => 'Start Preparing'],
                                                             'preparing' => ['ready' => 'Mark Ready'],
                                                             'ready' => ['served' => 'Mark Served'],
                                                         ];

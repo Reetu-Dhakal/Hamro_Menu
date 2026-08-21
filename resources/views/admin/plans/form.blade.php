@@ -11,12 +11,12 @@
 <div class="max-w-4xl mx-auto space-y-6">
 
     {{-- Back Link --}}
-    <a href="{{ url('/admin/plans') }}" class="inline-flex items-center gap-2 text-sm text-[#607456] hover:underline font-medium">
+    <a href="{{ url('/dashboard/admin/plans') }}" class="inline-flex items-center gap-2 text-sm text-[#607456] hover:underline font-medium">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         Back to Plans
     </a>
 
-    <form method="POST" action="{{ isset($plan) ? url('/admin/plans/' . $plan->id) : url('/admin/plans') }}" class="space-y-6">
+    <form method="POST" action="{{ isset($plan) ? url('/dashboard/admin/plans/' . $plan->id) : url('/dashboard/admin/plans') }}" class="space-y-6">
         @csrf
         @if(isset($plan))
             @method('PUT')
@@ -171,7 +171,7 @@
 
         {{-- Submit --}}
         <div class="flex items-center justify-end gap-3">
-            <a href="{{ url('/admin/plans') }}" class="px-6 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:bg-[#EEE0CC]/20 transition-all text-[#333]/70">
+            <a href="{{ url('/dashboard/admin/plans') }}" class="px-6 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:bg-[#EEE0CC]/20 transition-all text-[#333]/70">
                 Cancel
             </a>
             <button type="submit" class="px-6 py-2.5 bg-[#607456] text-white text-sm font-medium rounded-lg hover:bg-[#607456]/90 transition-colors">

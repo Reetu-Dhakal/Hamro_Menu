@@ -178,7 +178,7 @@ class OnboardingController extends BaseController
 
         $restaurant->update(['timezone' => config('app.timezone')]);
 
-        return redirect()->route('owner.dashboard')->with('success', 'Onboarding complete! Welcome to your dashboard.');
+        return redirect()->route('dashboard.owner.dashboard')->with('success', 'Onboarding complete! Welcome to your dashboard.');
     }
 
     protected function getCurrentStep(?Restaurant $restaurant): int

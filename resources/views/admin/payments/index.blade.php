@@ -18,7 +18,7 @@
 
     {{-- Filters --}}
     <div class="bg-white rounded-xl border border-[#EEE0CC] p-4">
-        <form method="GET" action="{{ url('/admin/payments') }}" class="flex flex-col sm:flex-row gap-3">
+        <form method="GET" action="{{ url('/dashboard/admin/payments') }}" class="flex flex-col sm:flex-row gap-3">
             <select name="method" class="px-4 py-2.5 text-sm border border-[#EEE0CC] rounded-lg focus:ring-2 focus:ring-[#607456]/20 focus:border-[#607456] outline-none bg-white">
                 <option value="">All Methods</option>
                 <option value="esewa" {{ request('method') === 'esewa' ? 'selected' : '' }}>eSewa</option>

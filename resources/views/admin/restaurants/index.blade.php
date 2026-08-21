@@ -40,7 +40,7 @@
 
     {{-- Search/Filter --}}
     <div class="bg-white rounded-xl border border-[#EEE0CC] p-4">
-        <form method="GET" action="{{ url('/admin/restaurants') }}" class="flex flex-col sm:flex-row gap-3">
+        <form method="GET" action="{{ url('/dashboard/admin/restaurants') }}" class="flex flex-col sm:flex-row gap-3">
             <div class="flex-1">
                 <div class="relative">
                     <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#333]/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -122,17 +122,17 @@
                             </td>
                             <td class="px-5 py-3">
                                 <div class="flex items-center justify-end gap-2">
-                                    <a href="{{ url('/admin/restaurants/' . $restaurant->id) }}" class="p-1.5 rounded-lg hover:bg-[#607456]/10 text-[#333]/50 hover:text-[#607456] transition-colors" title="View">
+                                    <a href="{{ url('/dashboard/admin/restaurants/' . $restaurant->id) }}" class="p-1.5 rounded-lg hover:bg-[#607456]/10 text-[#333]/50 hover:text-[#607456] transition-colors" title="View">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <form method="POST" action="{{ url('/admin/restaurants/' . $restaurant->id . '/toggle-active') }}" class="inline">
+                                    <form method="POST" action="{{ url('/dashboard/admin/restaurants/' . $restaurant->id . '/toggle-active') }}" class="inline">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="p-1.5 rounded-lg hover:bg-green-50 text-[#333]/50 hover:text-green-600 transition-colors" title="{{ $restaurant->status === 'active' ? 'Deactivate' : 'Activate' }}">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         </button>
                                     </form>
-                                    <form method="POST" action="{{ url('/admin/restaurants/' . $restaurant->id . '/toggle-featured') }}" class="inline">
+                                    <form method="POST" action="{{ url('/dashboard/admin/restaurants/' . $restaurant->id . '/toggle-featured') }}" class="inline">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="p-1.5 rounded-lg hover:bg-yellow-50 text-[#333]/50 hover:text-yellow-500 transition-colors" title="Toggle Featured">

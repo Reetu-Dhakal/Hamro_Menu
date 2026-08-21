@@ -18,7 +18,7 @@
 
     {{-- Filters --}}
     <div class="bg-white rounded-xl border border-[#EEE0CC] p-4">
-        <form method="GET" action="{{ url('/admin/subscriptions') }}" class="flex flex-col sm:flex-row gap-3">
+        <form method="GET" action="{{ url('/dashboard/admin/subscriptions') }}" class="flex flex-col sm:flex-row gap-3">
             <div class="flex gap-2 flex-wrap">
                 @php
                     $statusFilter = request('status');
@@ -32,7 +32,7 @@
                     ];
                 @endphp
                 @foreach($filters as $value => $label)
-                    <a href="{{ url('/admin/subscriptions') }}?status={{ $value }}"
+                    <a href="{{ url('/dashboard/admin/subscriptions') }}?status={{ $value }}"
                         class="px-4 py-2 text-sm font-medium rounded-lg transition-all
                             {{ $statusFilter === $value ? 'bg-[#607456] text-white' : 'border border-[#EEE0CC] text-[#333]/60 hover:border-[#607456]/40 hover:text-[#607456]' }}">
                         {{ $label }}

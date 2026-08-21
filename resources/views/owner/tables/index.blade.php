@@ -3,6 +3,10 @@
 @section('title', 'Table Management')
 @section('page-title', 'Table Management')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div x-data="{ showAddModal: false, editingTable: null, deleteConfirm: null }">
 

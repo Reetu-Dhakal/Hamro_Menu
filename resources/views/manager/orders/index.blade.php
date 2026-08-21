@@ -1,5 +1,12 @@
 @extends('layouts.dashboard')
 
+@section('title', 'Orders')
+@section('page-title', 'Orders')
+
+@section('sidebar-links')
+    @include('manager._sidebar')
+@endsection
+
 @section('content')
 <div class="space-y-6">
     <div class="flex items-center justify-between">
@@ -8,7 +15,7 @@
             @foreach(['all', 'pending', 'accepted', 'preparing', 'ready', 'served', 'completed'] as $status)
                 <a href="{{ request()->fullUrlWithQuery(['status' => $status === 'all' ? null : $status]) }}"
                    class="px-3 py-1.5 text-sm rounded-lg {{ (request('status', 'all') === $status) ? 'bg-[#607456] text-white' : 'bg-white text-[#562F00] hover:bg-[#EEE0CC]' }}">
-                    ucfirst($status)
+                    {{ ucfirst($status) }}
                 </a>
             @endforeach
         </div>
@@ -52,7 +59,7 @@
                                         'served' => 'completed',
                                     };
                                 @endphp
-                                <form method="POST" action="{{ route('manager.orders.status', $order->id) }}" class="inline">
+                                <form method="POST" action="{{ route('dashboard.manager.orders.status', $order->id) }}" class="inline">
                                     @csrf
                                     <input type="hidden" name="status" value="{{ $nextStatus }}">
                                     <button type="submit" class="px-3 py-1 text-xs font-medium bg-[#607456] text-white rounded-lg hover:bg-[#4A5A42] transition">

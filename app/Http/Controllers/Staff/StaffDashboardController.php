@@ -18,7 +18,7 @@ class StaffDashboardController extends Controller
         }
 
         $orders = $restaurant->orders()
-            ->whereIn('status', ['pending', 'confirmed', 'preparing', 'ready'])
+            ->whereIn('status', ['pending', 'accepted', 'preparing', 'ready'])
             ->with(['items.menuItem', 'table'])
             ->latest()
             ->get();
@@ -33,7 +33,7 @@ class StaffDashboardController extends Controller
         abort_unless($restaurant && $order->restaurant_id === $restaurant->id, 403);
 
         $request->validate([
-            'status' => 'required|in:confirmed,preparing,ready,served,completed',
+            'status' => 'required|in:accepted,preparing,ready,served,completed',
         ]);
 
         $order->update(['status' => $request->status]);

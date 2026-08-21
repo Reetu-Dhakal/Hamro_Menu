@@ -112,6 +112,6 @@ class Order extends Model
 
     public function scopeActive(Builder $query): Builder
     {
-        return $query->whereIn('status', ['pending', 'confirmed', 'preparing', 'ready', 'served']);
+        return $query->whereIn('status', ['pending', 'accepted', 'preparing', 'ready', 'served']);
     }
 }

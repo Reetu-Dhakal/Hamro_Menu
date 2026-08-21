@@ -3,6 +3,10 @@
 @section('title', 'Menu Categories')
 @section('page-title', 'Menu Categories')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div x-data="{ showAddModal: false, editingCategory: null, deleteConfirm: null }">
 

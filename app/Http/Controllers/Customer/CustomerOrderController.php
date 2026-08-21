@@ -146,8 +146,8 @@ class CustomerOrderController extends Controller
             'table_id' => $request->table_id ?? session('qr_table_id'),
             'items' => $items,
             'notes' => $request->notes,
-            'customer_name' => $request->customer_name ?? auth()->user()?->name,
-            'customer_phone' => $request->customer_phone ?? auth()->user()?->phone,
+            'guest_name' => $request->customer_name ?? auth()->user()?->name,
+            'guest_phone' => $request->customer_phone ?? auth()->user()?->phone,
         ]);
 
         session()->forget("cart_{$restaurant->id}");

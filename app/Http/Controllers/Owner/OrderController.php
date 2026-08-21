@@ -41,7 +41,7 @@ class OrderController extends Controller
         abort_unless($order->restaurant_id === $restaurant->id, 403);
 
         $request->validate([
-            'status' => 'required|in:confirmed,preparing,ready,served,completed',
+            'status' => 'required|in:accepted,preparing,ready,served,completed',
         ]);
 
         $order->update(['status' => $request->status]);

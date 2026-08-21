@@ -3,6 +3,10 @@
 @section('title', 'Analytics')
 @section('page-title', 'Analytics')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div class="space-y-6">
 
@@ -54,7 +58,7 @@
                 $maxCount = max(1, ...array_values($statusCounts));
                 $statusLabels = [
                     'pending' => 'Pending',
-                    'confirmed' => 'Confirmed',
+                    'accepted' => 'Confirmed',
                     'preparing' => 'Preparing',
                     'ready' => 'Ready',
                     'served' => 'Served',
@@ -63,7 +67,7 @@
                 ];
                 $statusBarColors = [
                     'pending' => 'bg-amber-500',
-                    'confirmed' => 'bg-blue-500',
+                    'accepted' => 'bg-blue-500',
                     'preparing' => 'bg-indigo-500',
                     'ready' => 'bg-green-500',
                     'served' => 'bg-emerald-500',

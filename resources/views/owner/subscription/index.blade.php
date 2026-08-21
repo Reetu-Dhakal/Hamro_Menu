@@ -3,6 +3,10 @@
 @section('title', 'Subscription')
 @section('page-title', 'Subscription')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div x-data="{ showChangeModal: false, selectedPlan: null }">
 

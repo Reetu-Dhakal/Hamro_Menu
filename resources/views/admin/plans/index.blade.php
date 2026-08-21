@@ -16,7 +16,7 @@
             <h2 class="text-xl font-bold text-[#3D2100]">Subscription Plans</h2>
             <p class="text-sm text-[#333]/60 mt-0.5">Manage subscription plans and pricing</p>
         </div>
-        <a href="{{ url('/admin/plans/create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#607456] text-white text-sm font-medium rounded-lg hover:bg-[#607456]/90 transition-colors">
+        <a href="{{ url('/dashboard/admin/plans/create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#607456] text-white text-sm font-medium rounded-lg hover:bg-[#607456]/90 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             Create Plan
         </a>
@@ -77,11 +77,11 @@
 
                 {{-- Plan Actions --}}
                 <div class="p-6 flex items-center gap-3">
-                    <a href="{{ url('/admin/plans/' . $plan->id . '/edit') }}" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:border-[#607456]/40 hover:bg-[#607456]/5 transition-all text-[#333]/70">
+                    <a href="{{ url('/dashboard/admin/plans/' . $plan->id . '/edit') }}" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:border-[#607456]/40 hover:bg-[#607456]/5 transition-all text-[#333]/70">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                         Edit
                     </a>
-                    <form method="POST" action="{{ url('/admin/plans/' . $plan->id) }}" onsubmit="return confirm('Are you sure you want to delete this plan?')">
+                    <form method="POST" action="{{ url('/dashboard/admin/plans/' . $plan->id) }}" onsubmit="return confirm('Are you sure you want to delete this plan?')">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="px-4 py-2.5 text-sm font-medium rounded-lg border border-red-200 hover:bg-red-50 hover:border-red-300 transition-all text-red-600">

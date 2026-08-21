@@ -3,6 +3,10 @@
 @section('title', 'Menu Items')
 @section('page-title', 'Menu Items')
 
+@section('sidebar-links')
+    @include('owner._sidebar')
+@endsection
+
 @section('content')
 <div x-data="menuItemsApp()">
 

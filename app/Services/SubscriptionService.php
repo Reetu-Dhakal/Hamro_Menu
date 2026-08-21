@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Plan;
 use App\Models\Restaurant;
 use App\Models\Subscription;
+use App\Models\SubscriptionPayment;
 use Illuminate\Support\Facades\DB;
 
 class SubscriptionService
@@ -86,11 +87,17 @@ class SubscriptionService
                 'plan_id' => $planId,
                 'status' => 'active',
                 'starts_at' => now(),
-                'ends_at' => $plan->billing_period === 'monthly'
+                'expires_at' => $plan->billing_period === 'monthly'
                     ? now()->addMonth()
                     : now()->addYear(),
-                'payment_method' => $paymentMethod,
+            ]);
+
+            SubscriptionPayment::create([
+                'subscription_id' => $subscription->id,
                 'amount' => $plan->price,
+                'payment_method' => $paymentMethod,
+                'status' => 'completed',
+                'paid_at' => now(),
             ]);
 
             return $subscription;
@@ -122,7 +129,8 @@ class SubscriptionService
         }
 
         return $subscription->plan->features()
-            ->where('slug', $featureSlug)
+            ->where('is_enabled', true)
+            ->whereHas('feature', fn($q) => $q->where('slug', $featureSlug))
             ->exists();
     }
 }

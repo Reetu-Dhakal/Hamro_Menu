@@ -61,8 +61,8 @@ class RecommendationService
 
                     RecommendationRule::create([
                         'restaurant_id' => $restaurantId,
-                        'antecedent' => $antecedent,
-                        'consequent' => $consequent,
+                        'antecedent_items' => $antecedent,
+                        'consequent_items' => $consequent,
                         'support' => $support,
                         'confidence' => $confidence,
                         'lift' => $lift,
@@ -75,7 +75,7 @@ class RecommendationService
     public function getFrequentlyOrderedTogether(int $restaurantId, int $menuItemId, int $limit = 5): array
     {
         $rules = RecommendationRule::where('restaurant_id', $restaurantId)
-            ->whereJsonContains('antecedent', $menuItemId)
+            ->whereJsonContains('antecedent_items', $menuItemId)
             ->orderByDesc('confidence')
             ->limit($limit)
             ->get();
@@ -83,7 +83,7 @@ class RecommendationService
         $recommendations = [];
 
         foreach ($rules as $rule) {
-            foreach ($rule->consequent as $itemId) {
+            foreach ($rule->consequent_items as $itemId) {
                 if ($itemId === $menuItemId) {
                     continue;
                 }
