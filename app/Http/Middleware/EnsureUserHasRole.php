@@ -14,7 +14,7 @@ class EnsureUserHasRole
             return redirect()->route('login');
         }
 
-        if (! $request->user()->hasRole($roles)) {
+        if (! $request->user()->hasRole(...$roles)) {
             return redirect()->route('login')
                 ->with('error', 'You do not have the required role to access this page.');
         }
