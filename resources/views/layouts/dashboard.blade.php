@@ -18,7 +18,7 @@
 
     <style>
         .sidebar-link {
-            @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+            @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 overflow-hidden;
         }
         .sidebar-link-default {
             @apply text-cream-sidebar/70 hover:bg-olive-dark/50 hover:text-white;
@@ -28,7 +28,7 @@
         }
     </style>
 </head>
-<body class="bg-cream/50 text-brown font-sans antialiased">
+<body class="bg-cream/50 text-brown font-sans antialiased" x-data="dashboardLayout()">
 
     <div class="flex min-h-screen">
 
@@ -36,54 +36,93 @@
         <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
 
         {{-- Sidebar --}}
-        <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-olive z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col">
+        <aside
+            id="sidebar"
+            @mouseenter="if(!mobileOpen) expanded = true"
+            @mouseleave="if(!mobileOpen) expanded = false"
+            :class="expanded ? 'w-64' : 'w-[72px]'"
+            class="fixed top-0 left-0 h-full bg-olive z-50 transition-all duration-300 ease-in-out flex flex-col
+                   -translate-x-full lg:translate-x-0"
+        >
 
             {{-- Sidebar Header / Logo --}}
-            <div class="flex items-center justify-between px-5 py-5 border-b border-olive-dark/50">
-                <a href="{{ url('/') }}" class="flex items-center gap-2">
-                    <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center text-white">
+            <div class="flex items-center px-4 py-5 border-b border-olive-dark/50 min-h-[68px]">
+                <a href="{{ url('/') }}" class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center text-white flex-shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                         </svg>
                     </div>
-                    <span class="text-lg font-serif font-bold text-white">
+                    <span
+                        :class="expanded ? 'opacity-100 w-auto' : 'opacity-0 w-0'"
+                        class="text-lg font-serif font-bold text-white whitespace-nowrap overflow-hidden transition-all duration-300"
+                    >
                         Hamro<span class="text-accent-light">Menu</span>
                     </span>
                 </a>
-                <button onclick="toggleSidebar()" class="lg:hidden text-cream-sidebar/70 hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
             </div>
 
             {{-- Sidebar Navigation --}}
-            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <nav class="flex-1 overflow-y-auto overflow-x-hidden py-4 px-2.5 space-y-1">
                 @yield('sidebar-links')
             </nav>
 
+            {{-- Sidebar Toggle --}}
+            <div class="px-2.5 py-1 border-t border-olive-dark/50">
+                <button
+                    @click="expanded = !expanded"
+                    class="sidebar-link sidebar-link-default w-full justify-center lg:justify-start"
+                    :title="expanded ? 'Collapse' : 'Expand'"
+                >
+                    <svg
+                        :class="expanded ? 'rotate-180' : ''"
+                        class="w-5 h-5 flex-shrink-0 transition-transform duration-300"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+                    </svg>
+                    <span
+                        :class="expanded ? 'opacity-100 w-auto' : 'opacity-0 w-0'"
+                        class="whitespace-nowrap overflow-hidden transition-all duration-300"
+                    >
+                        Collapse
+                    </span>
+                </button>
+            </div>
+
             {{-- Sidebar Footer - User Info --}}
-            <div class="border-t border-olive-dark/50 p-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-cream-sidebar/20 flex items-center justify-center text-cream-sidebar font-semibold text-sm">
+            <div class="border-t border-olive-dark/50 p-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-cream-sidebar/20 flex items-center justify-center text-cream-sidebar font-semibold text-sm flex-shrink-0">
                         {{ substr(Auth::user()->name ?? 'U', 0, 1) }}
                     </div>
-                    <div class="flex-1 min-w-0">
+                    <div
+                        :class="expanded ? 'opacity-100 w-auto' : 'opacity-0 w-0'"
+                        class="min-w-0 whitespace-nowrap overflow-hidden transition-all duration-300"
+                    >
                         <p class="text-sm font-medium text-white truncate">{{ Auth::user()->name ?? 'User' }}</p>
                         <p class="text-xs text-cream-sidebar/50 truncate">{{ Auth::user()->email ?? '' }}</p>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}" class="flex-shrink-0">
-                        @csrf
-                        <button type="submit" class="text-cream-sidebar/50 hover:text-accent transition-colors" title="Logout">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                        </button>
-                    </form>
+                    <div
+                        :class="expanded ? 'opacity-100 w-auto ml-auto' : 'opacity-0 w-0'"
+                        class="flex-shrink-0 overflow-hidden transition-all duration-300"
+                    >
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="text-cream-sidebar/50 hover:text-accent transition-colors" title="Logout">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </aside>
 
         {{-- Main Content Area --}}
-        <div class="flex-1 lg:ml-64">
+        <div
+            :class="expanded ? 'lg:ml-64' : 'lg:ml-[72px]'"
+            class="flex-1 transition-all duration-300 ease-in-out"
+        >
 
             {{-- Top Navigation Bar --}}
             <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-accent-light/30">
@@ -176,12 +215,29 @@
     </div>
 
     <script>
+        function dashboardLayout() {
+            return {
+                expanded: false,
+                mobileOpen: false,
+            }
+        }
+
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebar-overlay');
+            const layout = Alpine.$data(sidebar);
 
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
+            layout.mobileOpen = !layout.mobileOpen;
+
+            if (layout.mobileOpen) {
+                layout.expanded = true;
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                layout.expanded = false;
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
         }
     </script>
 
