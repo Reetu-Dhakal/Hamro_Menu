@@ -8,7 +8,7 @@
 <section class="pt-28 pb-16 lg:pt-32 lg:pb-20">
     <div class="section-container">
         <div class="max-w-2xl mx-auto mb-8">
-            <form action="{{ url('/customer/search') }}" method="GET" class="relative">
+            <form action="{{ url('/search') }}" method="GET" class="relative">
                 <input
                     type="text"
                     name="q"
@@ -87,7 +87,7 @@
 
                             <div class="flex items-center justify-between mt-4 pt-4 border-t border-[#FFCE99]/30">
                                 <span class="text-sm font-medium text-[#8B5E34]">{{ $restaurant->price_range ?? '$$' }}</span>
-                                <a href="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id)) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF9644] hover:text-[#E8833A] transition-colors">
+                                <a href="{{ url('/' . ($restaurant->slug ?? $restaurant->id)) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF9644] hover:text-[#E8833A] transition-colors">
                                     View Restaurant
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                                 </a>
@@ -115,7 +115,7 @@
                         Enter a search term to find restaurants.
                     @endif
                 </p>
-                <a href="{{ url('/customer/restaurants') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
+                <a href="{{ url('/discover') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
                     Browse All Restaurants
                 </a>
             </div>

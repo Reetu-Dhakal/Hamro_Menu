@@ -61,7 +61,7 @@
             </div>
             <div class="flex flex-wrap gap-3">
                 @auth
-                    <form method="POST" action="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id) . '/follow') }}">
+                    <form method="POST" action="{{ route('favorites.toggle') }}">
                         @csrf
                         <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg text-sm">
                             @if($isFollowing ?? false)
@@ -78,7 +78,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                     Share
                 </button>
-                <a href="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id) . '/menu') }}" class="inline-flex items-center gap-2 px-5 py-2.5 border-2 border-[#607456] text-[#607456] font-semibold rounded-lg transition-all duration-300 hover:bg-[#607456] hover:text-white text-sm">
+                <a href="{{ url('/' . ($restaurant->slug ?? $restaurant->id) . '/menu') }}" class="inline-flex items-center gap-2 px-5 py-2.5 border-2 border-[#607456] text-[#607456] font-semibold rounded-lg transition-all duration-300 hover:bg-[#607456] hover:text-white text-sm">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     View Menu
                 </a>
@@ -151,7 +151,7 @@
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <h3 class="text-xl font-serif font-bold text-[#562F00]">Popular Items</h3>
-                                <a href="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id) . '/menu') }}" class="text-sm text-[#FF9644] hover:text-[#E8833A] font-semibold">Full Menu</a>
+                                <a href="{{ url('/' . ($restaurant->slug ?? $restaurant->id) . '/menu') }}" class="text-sm text-[#FF9644] hover:text-[#E8833A] font-semibold">Full Menu</a>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                 @foreach($popularItems->take(6) as $item)
@@ -221,7 +221,7 @@
                 <svg class="w-16 h-16 text-[#FFCE99] mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 <h3 class="text-xl font-serif font-bold text-[#562F00] mb-2">View Full Menu</h3>
                 <p class="text-[#8B5E34] mb-6">Browse the complete menu with prices and descriptions</p>
-                <a href="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id) . '/menu') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
+                <a href="{{ url('/' . ($restaurant->slug ?? $restaurant->id) . '/menu') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
                     Open Menu
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                 </a>

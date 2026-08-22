@@ -31,7 +31,7 @@ class CategoryController extends BaseController
 
         Category::create($data);
 
-        return redirect()->route('owner.categories.index')
+        return redirect()->route('dashboard.owner.categories.index')
             ->with('success', 'Category created successfully.');
     }
 
@@ -50,7 +50,7 @@ class CategoryController extends BaseController
 
         $category->update($data);
 
-        return redirect()->route('owner.categories.index')
+        return redirect()->route('dashboard.owner.categories.index')
             ->with('success', 'Category updated successfully.');
     }
 
@@ -62,7 +62,7 @@ class CategoryController extends BaseController
 
         $category->delete();
 
-        return redirect()->route('owner.categories.index')
+        return redirect()->route('dashboard.owner.categories.index')
             ->with('success', 'Category deleted successfully.');
     }
 

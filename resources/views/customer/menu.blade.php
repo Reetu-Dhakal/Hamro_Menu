@@ -7,7 +7,7 @@
 <div class="bg-white border-b border-[#FFCE99]/40 sticky top-16 z-30">
     <div class="section-container py-3 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3 min-w-0">
-            <a href="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id)) }}" class="flex-shrink-0 text-[#8B5E34] hover:text-[#FF9644] transition-colors">
+            <a href="{{ url('/' . ($restaurant->slug ?? $restaurant->id)) }}" class="flex-shrink-0 text-[#8B5E34] hover:text-[#FF9644] transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </a>
             <div class="min-w-0">
@@ -241,7 +241,7 @@
             <span>Total</span>
             <span id="cart-total">Rs. 0</span>
         </div>
-        <a href="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id) . '/cart') }}" class="block w-full text-center px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
+        <a href="{{ url('/' . ($restaurant->slug ?? $restaurant->id) . '/cart') }}" class="block w-full text-center px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
             Proceed to Checkout
         </a>
     </div>

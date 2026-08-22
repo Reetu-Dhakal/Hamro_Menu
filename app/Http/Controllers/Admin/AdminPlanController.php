@@ -57,7 +57,7 @@ class AdminPlanController extends Controller
             }
         }
 
-        return redirect()->route('admin.plans.index')->with('success', 'Plan created successfully.');
+        return redirect()->route('dashboard.admin.plans.index')->with('success', 'Plan created successfully.');
     }
 
     public function edit(Plan $plan)
@@ -104,7 +104,7 @@ class AdminPlanController extends Controller
             }
         }
 
-        return redirect()->route('admin.plans.index')->with('success', 'Plan updated successfully.');
+        return redirect()->route('dashboard.admin.plans.index')->with('success', 'Plan updated successfully.');
     }
 
     public function destroy(Plan $plan)
@@ -112,6 +112,6 @@ class AdminPlanController extends Controller
         $plan->features()->delete();
         $plan->delete();
 
-        return redirect()->route('admin.plans.index')->with('success', 'Plan deleted successfully.');
+        return redirect()->route('dashboard.admin.plans.index')->with('success', 'Plan deleted successfully.');
     }
 }

@@ -28,7 +28,7 @@ class SubscriptionController extends Controller
 
         $subscriptionService->createSubscription($restaurant, $request->plan_id, 'demo');
 
-        return redirect()->route('owner.subscription.index')
+        return redirect()->route('dashboard.owner.subscription.index')
             ->with('success', 'Plan changed successfully.');
     }
 
@@ -38,7 +38,7 @@ class SubscriptionController extends Controller
 
         $subscriptionService->cancelSubscription($restaurant);
 
-        return redirect()->route('owner.subscription.index')
+        return redirect()->route('dashboard.owner.subscription.index')
             ->with('success', 'Subscription cancelled successfully.');
     }
 }

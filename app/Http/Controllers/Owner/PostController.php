@@ -38,7 +38,7 @@ class PostController extends BaseController
 
         RestaurantPost::create($data);
 
-        return redirect()->route('owner.posts.index')
+        return redirect()->route('dashboard.owner.posts.index')
             ->with('success', 'Post created successfully.');
     }
 
@@ -64,7 +64,7 @@ class PostController extends BaseController
 
         $post->update($data);
 
-        return redirect()->route('owner.posts.index')
+        return redirect()->route('dashboard.owner.posts.index')
             ->with('success', 'Post updated successfully.');
     }
 
@@ -76,7 +76,7 @@ class PostController extends BaseController
 
         $post->delete();
 
-        return redirect()->route('owner.posts.index')
+        return redirect()->route('dashboard.owner.posts.index')
             ->with('success', 'Post deleted successfully.');
     }
 

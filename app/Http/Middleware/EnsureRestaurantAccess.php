@@ -42,6 +42,14 @@ class EnsureRestaurantAccess
                 ->with('error', 'You do not have access to this restaurant.');
         }
 
+        if ($isOwner && ! $isSuperAdmin) {
+            $restaurant = $user->ownedRestaurants()->where('restaurants.id', $restaurantId)->first();
+            if ($restaurant && in_array($restaurant->status, ['pending', 'rejected', 'suspended'])) {
+                return redirect('/dashboard/owner/verification-pending')
+                    ->with('error', 'Your restaurant is not active yet.');
+            }
+        }
+
         return $next($request);
     }
 }

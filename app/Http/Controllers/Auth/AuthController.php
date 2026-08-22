@@ -62,9 +62,16 @@ class AuthController extends Controller
 
     protected function redirectByRole($user)
     {
+        if ($user->role === 'restaurant_owner') {
+            $restaurant = $user->ownedRestaurants()->first();
+            if ($restaurant && in_array($restaurant->status, ['pending', 'rejected', 'suspended'])) {
+                return redirect('/dashboard/owner/verification-pending');
+            }
+            return redirect('/dashboard/owner');
+        }
+
         return match ($user->role) {
             'super_admin' => redirect('/dashboard/admin'),
-            'restaurant_owner' => redirect('/dashboard/owner'),
             'manager' => redirect('/dashboard/manager'),
             'staff' => redirect('/dashboard/staff'),
             default => redirect()->route('home'),

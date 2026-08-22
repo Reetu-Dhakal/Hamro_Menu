@@ -48,7 +48,7 @@ class StaffController extends Controller
             'is_active' => true,
         ]);
 
-        return redirect()->route('owner.staff.index')
+        return redirect()->route('dashboard.owner.staff.index')
             ->with('success', "Staff member added. Temporary password: {$password}");
     }
 
@@ -69,7 +69,7 @@ class StaffController extends Controller
 
         $staff->update($request->only('name', 'email', 'phone'));
 
-        return redirect()->route('owner.staff.index')
+        return redirect()->route('dashboard.owner.staff.index')
             ->with('success', 'Staff member updated.');
     }
 
@@ -79,7 +79,7 @@ class StaffController extends Controller
 
         $restaurant->users()->detach($staff->id);
 
-        return redirect()->route('owner.staff.index')
+        return redirect()->route('dashboard.owner.staff.index')
             ->with('success', 'Staff member removed.');
     }
 

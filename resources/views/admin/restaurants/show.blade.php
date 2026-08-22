@@ -261,14 +261,6 @@
                             {{ ($restaurant->is_featured ?? false) ? 'Remove from Featured' : 'Mark as Featured' }}
                         </button>
                     </form>
-                    <form method="POST" action="{{ url('/dashboard/admin/restaurants/' . ($restaurant->id ?? 0) . '/suspend') }}" onsubmit="return confirm('Are you sure you want to suspend this restaurant?')">
-                        @csrf
-                        @method('PATCH')
-                        <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-red-200 hover:bg-red-50 hover:border-red-300 transition-all text-red-600">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
-                            Suspend Restaurant
-                        </button>
-                    </form>
                 </div>
             </div>
         </div>

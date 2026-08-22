@@ -10,11 +10,11 @@
             <h1 class="text-2xl md:text-3xl font-serif font-bold text-[#562F00] mb-6">My Orders</h1>
 
             <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
-                <a href="{{ url('/customer/orders') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ !request('status') ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">All</a>
-                <a href="{{ url('/customer/orders?status=pending') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'pending' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Pending</a>
-                <a href="{{ url('/customer/orders?status=preparing') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'preparing' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Preparing</a>
-                <a href="{{ url('/customer/orders?status=ready') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'ready' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Ready</a>
-                <a href="{{ url('/customer/orders?status=completed') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'completed' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Completed</a>
+                <a href="{{ url('/my-orders') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ !request('status') ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">All</a>
+                <a href="{{ url('/my-orders?status=pending') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'pending' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Pending</a>
+                <a href="{{ url('/my-orders?status=preparing') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'preparing' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Preparing</a>
+                <a href="{{ url('/my-orders?status=ready') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'ready' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Ready</a>
+                <a href="{{ url('/my-orders?status=completed') }}" class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 {{ request('status') === 'completed' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644]' }}">Completed</a>
             </div>
 
             @auth
@@ -52,11 +52,11 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         @if(!in_array($order->status ?? '', ['completed', 'cancelled']))
-                                            <a href="{{ url('/customer/orders/' . $order->id . '/track') }}" class="px-3 py-1.5 text-xs font-semibold text-[#FF9644] border border-[#FF9644] rounded-lg hover:bg-[#FF9644] hover:text-white transition-all duration-200">
+                                            <a href="{{ url('/' . $order->restaurant->slug . '/order/' . $order->id . '/track') }}" class="px-3 py-1.5 text-xs font-semibold text-[#FF9644] border border-[#FF9644] rounded-lg hover:bg-[#FF9644] hover:text-white transition-all duration-200">
                                                 Track
                                             </a>
                                         @endif
-                                        <a href="{{ url('/customer/orders/' . $order->id) }}" class="px-3 py-1.5 text-xs font-semibold text-[#562F00] bg-[#FFCE99]/20 rounded-lg hover:bg-[#FFCE99]/40 transition-all duration-200">
+                                        <a href="{{ url('/' . $order->restaurant->slug . '/order/' . $order->id . '/track') }}" class="px-3 py-1.5 text-xs font-semibold text-[#562F00] bg-[#FFCE99]/20 rounded-lg hover:bg-[#FFCE99]/40 transition-all duration-200">
                                             View
                                         </a>
                                     </div>
@@ -72,7 +72,7 @@
                         <svg class="w-16 h-16 text-[#FFCE99] mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                         <h3 class="text-xl font-serif font-bold text-[#562F00] mb-2">No orders yet</h3>
                         <p class="text-[#8B5E34] mb-6">When you place an order, it will appear here.</p>
-                        <a href="{{ url('/customer/restaurants') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
+                        <a href="{{ url('/discover') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
                             Discover Restaurants
                         </a>
                     </div>

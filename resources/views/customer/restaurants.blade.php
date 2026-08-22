@@ -14,7 +14,7 @@
         </div>
 
         <div class="max-w-2xl mx-auto mb-10">
-            <form action="{{ url('/customer/search') }}" method="GET" class="relative">
+            <form action="{{ url('/search') }}" method="GET" class="relative">
                 <input
                     type="text"
                     name="q"
@@ -29,13 +29,13 @@
         </div>
 
         <div class="flex flex-wrap justify-center gap-3 mb-12">
-            <a href="{{ url('/customer/restaurants') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ !request('cuisine') ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">All</a>
-            <a href="{{ url('/customer/restaurants?cuisine=Nepali') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Nepali' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Nepali</a>
-            <a href="{{ url('/customer/restaurants?cuisine=Indian') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Indian' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Indian</a>
-            <a href="{{ url('/customer/restaurants?cuisine=Chinese') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Chinese' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Chinese</a>
-            <a href="{{ url('/customer/restaurants?cuisine=Continental') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Continental' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Continental</a>
-            <a href="{{ url('/customer/restaurants?cuisine=Street+Food') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Street Food' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Street Food</a>
-            <a href="{{ url('/customer/restaurants?cuisine=Fast+Food') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Fast Food' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Fast Food</a>
+            <a href="{{ url('/discover') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ !request('cuisine') ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">All</a>
+            <a href="{{ url('/discover?cuisine=Nepali') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Nepali' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Nepali</a>
+            <a href="{{ url('/discover?cuisine=Indian') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Indian' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Indian</a>
+            <a href="{{ url('/discover?cuisine=Chinese') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Chinese' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Chinese</a>
+            <a href="{{ url('/discover?cuisine=Continental') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Continental' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Continental</a>
+            <a href="{{ url('/discover?cuisine=Street+Food') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Street Food' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Street Food</a>
+            <a href="{{ url('/discover?cuisine=Fast+Food') }}" class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 {{ request('cuisine') == 'Fast Food' ? 'bg-[#FF9644] text-white shadow-md' : 'bg-white text-[#8B5E34] border border-[#FFCE99]/60 hover:border-[#FF9644] hover:text-[#FF9644]' }}">Fast Food</a>
         </div>
 
         @if(isset($restaurants) && count($restaurants) > 0)
@@ -90,7 +90,7 @@
                                 <div class="flex items-center gap-1 text-sm text-[#8B5E34]">
                                     <span class="font-medium">{{ $restaurant->price_range ?? '$$' }}</span>
                                 </div>
-                                <a href="{{ url('/customer/restaurants/' . ($restaurant->slug ?? $restaurant->id)) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF9644] hover:text-[#E8833A] transition-colors">
+                                <a href="{{ url('/' . ($restaurant->slug ?? $restaurant->id)) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF9644] hover:text-[#E8833A] transition-colors">
                                     View Restaurant
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                                 </a>

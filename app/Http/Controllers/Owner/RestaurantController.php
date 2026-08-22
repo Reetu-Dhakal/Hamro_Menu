@@ -31,7 +31,7 @@ class RestaurantController extends BaseController
 
         $restaurant->update($data);
 
-        return redirect()->route('owner.restaurant.edit')
+        return redirect()->route('dashboard.owner.restaurant.edit')
             ->with('success', 'Restaurant updated successfully.');
     }
 
@@ -56,7 +56,7 @@ class RestaurantController extends BaseController
             ]);
         }
 
-        return redirect()->route('owner.restaurant.edit')
+        return redirect()->route('dashboard.owner.restaurant.edit')
             ->with('success', 'Branding updated successfully.');
     }
 }

@@ -45,10 +45,50 @@ class OnboardingController extends BaseController
             'city' => $request->city,
             'phone' => $request->phone,
             'email' => $request->email,
-            'is_active' => true,
+            'status' => 'pending',
+            'is_active' => false,
         ]);
 
         return redirect()->route('dashboard.onboarding')->with('success', 'Restaurant created.');
+    }
+
+    public function storeVerification(Request $request)
+    {
+        $restaurant = auth()->user()->ownedRestaurants()->firstOrFail();
+
+        $request->validate([
+            'business_registration_number' => 'required|string|max:100',
+            'tax_number' => 'nullable|string|max:100',
+            'business_certificate' => 'required|file|mimes:jpeg,png,jpg,pdf|max:10240',
+            'owner_photo' => 'required|image|mimes:jpeg,png,jpg|max:5120',
+            'restaurant_photos' => 'nullable|array|min:1|max:5',
+            'restaurant_photos.*' => 'image|mimes:jpeg,png,jpg|max:5120',
+        ]);
+
+        $data = [
+            'business_registration_number' => $request->business_registration_number,
+            'tax_number' => $request->tax_number,
+        ];
+
+        if ($request->hasFile('business_certificate')) {
+            $data['business_certificate'] = $this->uploadImage($request->file('business_certificate'), 'restaurants/verification');
+        }
+
+        if ($request->hasFile('owner_photo')) {
+            $data['owner_photo'] = $this->uploadImage($request->file('owner_photo'), 'restaurants/verification');
+        }
+
+        if ($request->hasFile('restaurant_photos')) {
+            $paths = [];
+            foreach ($request->file('restaurant_photos') as $photo) {
+                $paths[] = $this->uploadImage($photo, 'restaurants/verification');
+            }
+            $data['restaurant_photos'] = $paths;
+        }
+
+        $restaurant->update($data);
+
+        return redirect()->route('dashboard.onboarding')->with('success', 'Verification documents uploaded.');
     }
 
     public function storeBranding(Request $request)
@@ -176,9 +216,15 @@ class OnboardingController extends BaseController
     {
         $restaurant = auth()->user()->ownedRestaurants()->firstOrFail();
 
-        $restaurant->update(['timezone' => config('app.timezone')]);
+        $restaurant->update([
+            'timezone' => config('app.timezone'),
+            'submitted_at' => now(),
+            'status' => 'pending',
+            'is_active' => false,
+        ]);
 
-        return redirect()->route('dashboard.owner.dashboard')->with('success', 'Onboarding complete! Welcome to your dashboard.');
+        return redirect()->route('dashboard.owner.verification-pending')
+            ->with('success', 'Your restaurant has been submitted for verification. We will review your application shortly.');
     }
 
     protected function getCurrentStep(?Restaurant $restaurant): int
@@ -187,26 +233,30 @@ class OnboardingController extends BaseController
             return 1;
         }
 
-        if (! $restaurant->logo && ! $restaurant->cover_image) {
-            return 2;
-        }
-
-        if (! $restaurant->activeSubscription) {
+        if (! $restaurant->business_registration_number || ! $restaurant->business_certificate || ! $restaurant->owner_photo) {
             return 3;
         }
 
-        if ($restaurant->categories()->count() === 0) {
+        if (! $restaurant->logo && ! $restaurant->cover_image) {
+            return 4;
+        }
+
+        if (! $restaurant->activeSubscription) {
             return 5;
         }
 
-        if ($restaurant->menuItems()->count() === 0) {
+        if ($restaurant->categories()->count() === 0) {
             return 6;
         }
 
-        if ($restaurant->tables()->count() === 0) {
+        if ($restaurant->menuItems()->count() === 0) {
             return 7;
         }
 
-        return 8;
+        if ($restaurant->tables()->count() === 0) {
+            return 8;
+        }
+
+        return 9;
     }
 }

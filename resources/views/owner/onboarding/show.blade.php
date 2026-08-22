@@ -10,7 +10,7 @@
         {{-- Step Indicators --}}
         <div class="mb-8">
             <div class="flex items-center justify-between">
-                @foreach(['Account', 'Restaurant', 'Branding', 'Plan', 'Menu', 'Items', 'Tables', 'Done'] as $index => $stepName)
+                @foreach(['Account', 'Info', 'Verify', 'Brand', 'Plan', 'Menu', 'Items', 'Tables', 'Done'] as $index => $stepName)
                     @php $stepNum = $index + 1; @endphp
                     <div class="flex flex-col items-center flex-1 {{ !$loop->last ? 'relative' : '' }}">
                         <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300
@@ -108,7 +108,7 @@
             </div>
 
             {{-- Step 3: Branding --}}
-            <div x-show="currentStep === 3" x-transition class="p-8">
+            <div x-show="currentStep === 9" x-transition class="p-8">
                 <h2 class="text-2xl font-serif font-bold text-brown-dark mb-2">Branding</h2>
                 <p class="text-sm text-brown-light/70 mb-6">Upload your restaurant's logo and cover image.</p>
 
@@ -137,7 +137,7 @@
             </div>
 
             {{-- Step 4: Select Plan --}}
-            <div x-show="currentStep === 4" x-transition class="p-8">
+            <div x-show="currentStep === 9" x-transition class="p-8">
                 <h2 class="text-2xl font-serif font-bold text-brown-dark mb-2">Choose a Plan</h2>
                 <p class="text-sm text-brown-light/70 mb-6">Select the plan that works best for your restaurant.</p>
 
@@ -179,7 +179,7 @@
             </div>
 
             {{-- Step 5: First Category --}}
-            <div x-show="currentStep === 5" x-transition class="p-8">
+            <div x-show="currentStep === 9" x-transition class="p-8">
                 <h2 class="text-2xl font-serif font-bold text-brown-dark mb-2">Create Your First Category</h2>
                 <p class="text-sm text-brown-light/70 mb-6">Organize your menu with categories.</p>
 
@@ -214,7 +214,7 @@
             </div>
 
             {{-- Step 6: Add Menu Items --}}
-            <div x-show="currentStep === 6" x-transition class="p-8">
+            <div x-show="currentStep === 9" x-transition class="p-8">
                 <h2 class="text-2xl font-serif font-bold text-brown-dark mb-2">Add Menu Items</h2>
                 <p class="text-sm text-brown-light/70 mb-6">Add your first menu items to get started.</p>
 
@@ -273,7 +273,7 @@
             </div>
 
             {{-- Step 7: Create Tables --}}
-            <div x-show="currentStep === 7" x-transition class="p-8">
+            <div x-show="currentStep === 9" x-transition class="p-8">
                 <h2 class="text-2xl font-serif font-bold text-brown-dark mb-2">Create Tables</h2>
                 <p class="text-sm text-brown-light/70 mb-6">Set up your tables with QR codes for easy ordering.</p>
 
@@ -340,7 +340,7 @@
                 <form action="{{ route('dashboard.onboarding.complete') }}" method="POST">
                     @csrf
                     <button type="submit" class="px-8 py-3 bg-olive text-white font-medium rounded-lg hover:bg-olive-dark transition-colors shadow-sm">
-                        Go to Dashboard
+                        Submit for Verification
                     </button>
                 </form>
             </div>
@@ -356,7 +356,7 @@
             currentStep: initialStep || 1,
 
             nextStep() {
-                if (this.currentStep < 8) {
+                if (this.currentStep < 9) {
                     this.currentStep++;
                 }
             },

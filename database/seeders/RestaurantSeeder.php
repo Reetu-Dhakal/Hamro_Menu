@@ -29,6 +29,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => true,
                 'is_featured' => true,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '10:00-22:00',
                     'tuesday' => '10:00-22:00',
@@ -60,6 +61,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => true,
                 'is_featured' => true,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '11:00-22:00',
                     'tuesday' => '11:00-22:00',
@@ -91,6 +93,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => true,
                 'is_featured' => false,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '07:00-21:00',
                     'tuesday' => '07:00-21:00',
@@ -122,6 +125,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => true,
                 'is_featured' => false,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '10:00-21:30',
                     'tuesday' => '10:00-21:30',
@@ -153,6 +157,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => true,
                 'is_featured' => false,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '10:00-23:00',
                     'tuesday' => '10:00-23:00',
@@ -184,6 +189,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => true,
                 'is_featured' => true,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '07:30-21:00',
                     'tuesday' => '07:30-21:00',
@@ -215,6 +221,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => true,
                 'is_featured' => false,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '11:00-22:00',
                     'tuesday' => '11:00-22:00',
@@ -246,6 +253,7 @@ class RestaurantSeeder extends Seeder
                 'is_verified' => false,
                 'is_featured' => false,
                 'is_active' => true,
+                'status' => 'active',
                 'opening_hours' => [
                     'monday' => '09:00-21:00',
                     'tuesday' => '09:00-21:00',

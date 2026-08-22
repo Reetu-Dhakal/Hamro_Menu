@@ -17,6 +17,7 @@ class Restaurant extends Model
 
     protected $fillable = [
         'user_id',
+        'status',
         'name',
         'slug',
         'description',
@@ -43,6 +44,14 @@ class Restaurant extends Model
         'latitude',
         'longitude',
         'timezone',
+        'business_registration_number',
+        'tax_number',
+        'business_certificate',
+        'owner_photo',
+        'restaurant_photos',
+        'rejection_reason',
+        'verified_at',
+        'submitted_at',
     ];
 
     protected function casts(): array
@@ -58,9 +67,52 @@ class Restaurant extends Model
             'amenities' => 'array',
             'payment_methods' => 'array',
             'policies' => 'array',
+            'restaurant_photos' => 'array',
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
+            'verified_at' => 'datetime',
+            'submitted_at' => 'datetime',
         ];
+    }
+
+    public function scopePending($query)
+    {
+        return $query->where('status', 'pending');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'active');
+    }
+
+    public function scopeRejected($query)
+    {
+        return $query->where('status', 'rejected');
+    }
+
+    public function scopeSuspended($query)
+    {
+        return $query->where('status', 'suspended');
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === 'pending';
+    }
+
+    public function isRejected(): bool
+    {
+        return $this->status === 'rejected';
+    }
+
+    public function isSuspended(): bool
+    {
+        return $this->status === 'suspended';
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->status === 'active';
     }
 
     public function owner(): BelongsTo

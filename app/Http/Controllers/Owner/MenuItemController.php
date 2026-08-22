@@ -34,7 +34,7 @@ class MenuItemController extends BaseController
         $restaurant = auth()->user()->ownedRestaurants()->firstOrFail();
 
         if ($subscriptionService->hasReachedLimit($restaurant, 'menu_items')) {
-            return redirect()->route('owner.menu-items.index')
+            return redirect()->route('dashboard.owner.menu-items.index')
                 ->with('error', $subscriptionService->getUpgradeMessage($restaurant, 'menu_items'));
         }
 
@@ -48,7 +48,7 @@ class MenuItemController extends BaseController
 
         MenuItem::create($data);
 
-        return redirect()->route('owner.menu-items.index')
+        return redirect()->route('dashboard.owner.menu-items.index')
             ->with('success', 'Menu item created successfully.');
     }
 
@@ -67,7 +67,7 @@ class MenuItemController extends BaseController
 
         $menuItem->update($data);
 
-        return redirect()->route('owner.menu-items.index')
+        return redirect()->route('dashboard.owner.menu-items.index')
             ->with('success', 'Menu item updated successfully.');
     }
 
@@ -79,7 +79,7 @@ class MenuItemController extends BaseController
 
         $menuItem->delete();
 
-        return redirect()->route('owner.menu-items.index')
+        return redirect()->route('dashboard.owner.menu-items.index')
             ->with('success', 'Menu item deleted successfully.');
     }
 

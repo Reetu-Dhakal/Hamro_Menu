@@ -63,11 +63,11 @@
                 @endif
 
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="{{ url('/customer/orders/' . ($order->id ?? '')) }}" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
+                    <a href="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/track') }}" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FF9644] text-white font-semibold rounded-lg transition-all duration-300 hover:bg-[#E8833A] hover:shadow-lg">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                         Track Your Order
                     </a>
-                    <a href="{{ url('/customer/restaurants/' . ($order->restaurant->slug ?? $order->restaurant_id ?? '')) }}" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-[#FFCE99] text-[#562F00] font-semibold rounded-lg transition-all duration-300 hover:border-[#FF9644] hover:text-[#FF9644]">
+                    <a href="{{ url('/' . ($order->restaurant->slug ?? $order->restaurant_id ?? '')) }}" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-[#FFCE99] text-[#562F00] font-semibold rounded-lg transition-all duration-300 hover:border-[#FF9644] hover:text-[#FF9644]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                         Back to Restaurant
                     </a>

@@ -37,6 +37,7 @@ use App\Http\Controllers\Admin\AdminRestaurantController;
 use App\Http\Controllers\Admin\AdminSubscriptionController;
 use App\Http\Controllers\Admin\AdminPaymentController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\VerificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -249,6 +250,11 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
 
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
+
+        Route::get('/verifications', [VerificationController::class, 'index'])->name('verifications.index');
+        Route::get('/verifications/{restaurant}', [VerificationController::class, 'show'])->name('verifications.show');
+        Route::post('/verifications/{restaurant}/approve', [VerificationController::class, 'approve'])->name('verifications.approve');
+        Route::put('/verifications/{restaurant}/reject', [VerificationController::class, 'reject'])->name('verifications.reject');
     });
 
     /*
@@ -259,10 +265,16 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
 
     Route::get('/onboarding', [OnboardingController::class, 'show'])->name('onboarding');
     Route::post('/onboarding/restaurant', [OnboardingController::class, 'storeRestaurant'])->name('onboarding.restaurant');
+    Route::post('/onboarding/verification', [OnboardingController::class, 'storeVerification'])->name('onboarding.verification');
     Route::post('/onboarding/branding', [OnboardingController::class, 'storeBranding'])->name('onboarding.branding');
     Route::post('/onboarding/plan', [OnboardingController::class, 'selectPlan'])->name('onboarding.plan');
     Route::post('/onboarding/category', [OnboardingController::class, 'storeMenuCategory'])->name('onboarding.category');
     Route::post('/onboarding/items', [OnboardingController::class, 'storeMenuItem'])->name('onboarding.items');
     Route::post('/onboarding/tables', [OnboardingController::class, 'storeTables'])->name('onboarding.tables');
     Route::post('/onboarding/complete', [OnboardingController::class, 'complete'])->name('onboarding.complete');
+
+    Route::get('/owner/verification-pending', function () {
+        $restaurant = auth()->user()->ownedRestaurants()->first();
+        return view('owner.verification-pending', compact('restaurant'));
+    })->name('owner.verification-pending');
 });

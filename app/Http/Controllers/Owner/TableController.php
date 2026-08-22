@@ -23,7 +23,7 @@ class TableController extends BaseController
         $restaurant = auth()->user()->ownedRestaurants()->firstOrFail();
 
         if ($subscriptionService->hasReachedLimit($restaurant, 'tables')) {
-            return redirect()->route('owner.tables.index')
+            return redirect()->route('dashboard.owner.tables.index')
                 ->with('error', $subscriptionService->getUpgradeMessage($restaurant, 'tables'));
         }
 
@@ -43,7 +43,7 @@ class TableController extends BaseController
             'status' => 'available',
         ]);
 
-        return redirect()->route('owner.tables.index')
+        return redirect()->route('dashboard.owner.tables.index')
             ->with('success', "Table {$table->number} created successfully.");
     }
 
@@ -61,7 +61,7 @@ class TableController extends BaseController
 
         $table->update($request->only('name', 'number', 'capacity'));
 
-        return redirect()->route('owner.tables.index')
+        return redirect()->route('dashboard.owner.tables.index')
             ->with('success', 'Table updated successfully.');
     }
 
@@ -73,7 +73,7 @@ class TableController extends BaseController
 
         $table->delete();
 
-        return redirect()->route('owner.tables.index')
+        return redirect()->route('dashboard.owner.tables.index')
             ->with('success', 'Table deleted successfully.');
     }
 

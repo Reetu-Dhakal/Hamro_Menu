@@ -94,14 +94,14 @@
                                 @endforeach
                             </div>
                             <div class="flex items-center gap-2">
-                                <form method="POST" action="{{ url('/manager/orders/' . $order->id . '/accept') }}">
+                                <form method="POST" action="{{ route('dashboard.manager.orders.status', $order) }}">
                                     @csrf
-                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="accepted">
                                     <button type="submit" class="px-3 py-1.5 bg-[#607456] text-white text-xs font-semibold rounded-lg hover:bg-[#607456]/90 transition-colors">Accept</button>
                                 </form>
-                                <form method="POST" action="{{ url('/manager/orders/' . $order->id . '/cancel') }}" onsubmit="return confirm('Cancel this order?')">
+                                <form method="POST" action="{{ route('dashboard.manager.orders.status', $order) }}" onsubmit="return confirm('Cancel this order?')">
                                     @csrf
-                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="cancelled">
                                     <button type="submit" class="px-3 py-1.5 border border-red-200 text-red-600 text-xs font-semibold rounded-lg hover:bg-red-50 transition-colors">Cancel</button>
                                 </form>
                             </div>
@@ -136,9 +136,9 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 @if(($order->status ?? '') === 'preparing')
-                                    <form method="POST" action="{{ url('/manager/orders/' . $order->id . '/ready') }}">
+                                    <form method="POST" action="{{ route('dashboard.manager.orders.status', $order) }}">
                                         @csrf
-                                        @method('PATCH')
+                                        <input type="hidden" name="status" value="ready">
                                         <button type="submit" class="px-3 py-1.5 bg-orange-500 text-white text-xs font-semibold rounded-lg hover:bg-orange-600 transition-colors">Mark Ready</button>
                                     </form>
                                 @endif
@@ -219,7 +219,7 @@
                         <span class="text-sm font-bold text-[#3D2100]">{{ $mostOrdered ?? 'N/A' }}</span>
                     </div>
                 </div>
-                <a href="{{ url('/manager/reports') }}" class="block w-full mt-4 text-center px-4 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:border-[#607456]/40 hover:bg-[#607456]/5 transition-all text-[#607456]">
+                <a href="{{ url('/dashboard/manager/orders') }}" class="block w-full mt-4 text-center px-4 py-2.5 text-sm font-medium rounded-lg border border-[#EEE0CC] hover:border-[#607456]/40 hover:bg-[#607456]/5 transition-all text-[#607456]">
                     View Full Reports
                 </a>
             </div>

@@ -26,7 +26,7 @@ class AdminFeatureController extends Controller
 
         Feature::create($request->only('name', 'slug', 'description', 'category'));
 
-        return redirect()->route('admin.features.index')->with('success', 'Feature created successfully.');
+        return redirect()->route('dashboard.admin.features.index')->with('success', 'Feature created successfully.');
     }
 
     public function update(Request $request, Feature $feature)
@@ -40,7 +40,7 @@ class AdminFeatureController extends Controller
 
         $feature->update($request->only('name', 'slug', 'description', 'category'));
 
-        return redirect()->route('admin.features.index')->with('success', 'Feature updated successfully.');
+        return redirect()->route('dashboard.admin.features.index')->with('success', 'Feature updated successfully.');
     }
 
     public function destroy(Feature $feature)
@@ -48,6 +48,6 @@ class AdminFeatureController extends Controller
         $feature->plans()->detach();
         $feature->delete();
 
-        return redirect()->route('admin.features.index')->with('success', 'Feature deleted successfully.');
+        return redirect()->route('dashboard.admin.features.index')->with('success', 'Feature deleted successfully.');
     }
 }

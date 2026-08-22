@@ -25,7 +25,7 @@
                         <p class="text-sm text-[#8B5E34] mb-1">Amount to Pay</p>
                         <p class="text-3xl font-serif font-bold text-[#562F00]">Rs. {{ number_format($order->total_amount ?? 0) }}</p>
                     </div>
-                    <form method="POST" action="{{ url('/customer/orders/' . ($order->id ?? '') . '/pay') }}" class="space-y-4">
+                    <form method="POST" action="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/pay') }}" class="space-y-4">
                         @csrf
                         <input type="hidden" name="payment_method" value="esewa">
                         <div>
@@ -40,7 +40,7 @@
                             Pay Rs. {{ number_format($order->total_amount ?? 0) }}
                         </button>
                     </form>
-                    <a href="{{ url('/customer/orders/' . ($order->id ?? '')) }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
+                    <a href="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/track') }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
                 </div>
             </div>
 
@@ -54,7 +54,7 @@
                         <p class="text-sm text-[#8B5E34] mb-1">Amount to Pay</p>
                         <p class="text-3xl font-serif font-bold text-[#562F00]">Rs. {{ number_format($order->total_amount ?? 0) }}</p>
                     </div>
-                    <form method="POST" action="{{ url('/customer/orders/' . ($order->id ?? '') . '/pay') }}" class="space-y-4">
+                    <form method="POST" action="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/pay') }}" class="space-y-4">
                         @csrf
                         <input type="hidden" name="payment_method" value="khalti">
                         <div>
@@ -69,7 +69,7 @@
                             Confirm Payment
                         </button>
                     </form>
-                    <a href="{{ url('/customer/orders/' . ($order->id ?? '')) }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
+                    <a href="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/track') }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
                 </div>
             </div>
 
@@ -83,7 +83,7 @@
                         <p class="text-sm text-[#8B5E34] mb-1">Amount to Pay</p>
                         <p class="text-3xl font-serif font-bold text-[#562F00]">Rs. {{ number_format($order->total_amount ?? 0) }}</p>
                     </div>
-                    <form method="POST" action="{{ url('/customer/orders/' . ($order->id ?? '') . '/pay') }}" class="space-y-4">
+                    <form method="POST" action="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/pay') }}" class="space-y-4">
                         @csrf
                         <input type="hidden" name="payment_method" value="card">
                         <div>
@@ -104,7 +104,7 @@
                             Pay Rs. {{ number_format($order->total_amount ?? 0) }}
                         </button>
                     </form>
-                    <a href="{{ url('/customer/orders/' . ($order->id ?? '')) }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
+                    <a href="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/track') }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
                 </div>
             </div>
 
@@ -121,13 +121,13 @@
                     <div class="bg-[#607456]/10 rounded-xl p-4 mb-6">
                         <p class="text-sm text-[#607456] font-medium">Pay cash when you receive your order</p>
                     </div>
-                    <form method="POST" action="{{ url('/customer/orders/' . ($order->id ?? '') . '/confirm-cash') }}">
+                    <form method="POST" action="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/pay') }}">
                         @csrf
                         <button type="submit" class="w-full px-6 py-3.5 bg-[#607456] text-white font-bold rounded-lg transition-all duration-300 hover:bg-[#4A5A42] hover:shadow-lg">
                             I've Paid
                         </button>
                     </form>
-                    <a href="{{ url('/customer/orders/' . ($order->id ?? '')) }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
+                    <a href="{{ url('/' . ($order->restaurant->slug ?? '') . '/order/' . ($order->id ?? '') . '/track') }}" class="block text-center mt-4 text-sm text-[#8B5E34] hover:text-[#FF9644] font-medium transition-colors">Cancel</a>
                 </div>
             </div>
         </div>
