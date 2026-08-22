@@ -317,17 +317,10 @@
     }
 
     function hoursEditor() {
-        const defaultHours = @json($restaurant->opening_hours ?? [
-            'monday' => ['active' => true, 'open' => '09:00', 'close' => '22:00'],
-            'tuesday' => ['active' => true, 'open' => '09:00', 'close' => '22:00'],
-            'wednesday' => ['active' => true, 'open' => '09:00', 'close' => '22:00'],
-            'thursday' => ['active' => true, 'open' => '09:00', 'close' => '22:00'],
-            'friday' => ['active' => true, 'open' => '09:00', 'close' => '22:00'],
-            'saturday' => ['active' => true, 'open' => '09:00', 'close' => '22:00'],
-            'sunday' => ['active' => false, 'open' => '09:00', 'close' => '22:00'],
-        ]);
+        const defaultHours = {"monday":{"active":true,"open":"09:00","close":"22:00"},"tuesday":{"active":true,"open":"09:00","close":"22:00"},"wednesday":{"active":true,"open":"09:00","close":"22:00"},"thursday":{"active":true,"open":"09:00","close":"22:00"},"friday":{"active":true,"open":"09:00","close":"22:00"},"saturday":{"active":true,"open":"09:00","close":"22:00"},"sunday":{"active":false,"open":"09:00","close":"22:00"}};
+        const savedHours = @json($restaurant->opening_hours ?? null);
 
-        return { hours: defaultHours };
+        return { hours: savedHours || defaultHours };
     }
 </script>
 @endsection
