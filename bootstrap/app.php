@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'restaurant.context' => \App\Http\Middleware\SetRestaurantContext::class,
             'guest.or.auth' => \App\Http\Middleware\GuestOrAuth::class,
         ]);
+
+        $middleware->redirectGuestsTo('/login');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

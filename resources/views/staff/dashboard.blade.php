@@ -69,7 +69,7 @@
                                 </p>
                             </div>
                         @endif
-                        <form method="POST" action="{{ url('/dashboard/staff/orders/' . $order->id . '/status') }}">
+                        <form method="POST" action="{{ route('dashboard.staff.orders.status', $order) }}">
                             @csrf
                             <input type="hidden" name="status" value="preparing">
                             <button type="submit" class="w-full py-2.5 bg-[#607456] text-white text-sm font-semibold rounded-lg hover:bg-[#607456]/90 transition-colors flex items-center justify-center gap-2">
@@ -118,7 +118,7 @@
                                 </div>
                             @endforeach
                         </div>
-                        <form method="POST" action="{{ url('/dashboard/staff/orders/' . $order->id . '/status') }}">
+                        <form method="POST" action="{{ route('dashboard.staff.orders.status', $order) }}">
                             @csrf
                             <input type="hidden" name="status" value="ready">
                             <button type="submit" class="w-full py-2.5 bg-orange-500 text-white text-sm font-semibold rounded-lg hover:bg-orange-600 transition-colors flex items-center justify-center gap-2">
@@ -167,7 +167,7 @@
                                 </div>
                             @endforeach
                         </div>
-                        <form method="POST" action="{{ url('/dashboard/staff/orders/' . $order->id . '/status') }}">
+                        <form method="POST" action="{{ route('dashboard.staff.orders.status', $order) }}">
                             @csrf
                             <input type="hidden" name="status" value="served">
                             <button type="submit" class="w-full py-2.5 bg-[#607456] text-white text-sm font-semibold rounded-lg hover:bg-[#607456]/90 transition-colors flex items-center justify-center gap-2">
